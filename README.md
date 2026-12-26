@@ -23,4 +23,5 @@ Questions: support@chromaglass.art
 ## For maintainers
 
 `.github/workflows/copy.yml` copies the downloads here from where they are built, and checks each
-file against its SHA-256. It is started by hand from the Actions tab.
+file against its SHA-256. It runs every hour for the live Mac version, and by
+hand from the Actions tab for anything else.
