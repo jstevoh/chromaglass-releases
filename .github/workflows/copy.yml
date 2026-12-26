@@ -1,0 +1,41 @@
+# Copies the public downloads from the ChromaGlass repository's releases to releases of the
+# same name here, so every address keeps its shape and only the repository's name changes.
+#
+# Started by hand only (Actions, "Copy the downloads here", Run workflow). It may be run
+# again: a file that is already here with the same bytes is left alone, so a second run
+# copies only what is new, such as a version that went live since.
+#
+# What it holds itself to:
+#   - each file's SHA-256 as GitHub reports it here is the one it had there, or the run is red;
+#   - a release stays a draft until all its files are here and match;
+#   - the Mac feed (native-feed) moves last, and only to a version whose release is here;
+#   - only files that the site or an installed app asks for by name: a loop or film kept
+#     under a dated name, or as a test, is left behind.
+#
+# The Mac feed's one line that names a file is rewritten to this repository. The signature
+# in it is over the .zip, whose bytes do not change, so installed copies still accept it.
+name: Copy the downloads here
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Releases to copy, by name ("live" is the Mac version the feed names now)'
+        type: string
+        default: 'live native-v1.3.3397 desktop-v1.3.3021 tv-films-1 tv-loops-1'
+concurrency:
+  group: copy
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE: jstevoh/chromaglass
+      TAGS: ${{ inputs.tags }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copy, and check every file
+        run: bash copy.sh
