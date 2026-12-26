@@ -1,9 +1,10 @@
 # Copies the public downloads from the ChromaGlass repository's releases to releases of the
 # same name here, so every address keeps its shape and only the repository's name changes.
 #
-# Started by hand only (Actions, "Copy the downloads here", Run workflow). It may be run
-# again: a file that is already here with the same bytes is left alone, so a second run
-# copies only what is new, such as a version that went live since.
+# Runs every hour for the Mac version that is live now: installed copies read the feed here,
+# and a version made live there would not reach them until it is copied. By hand (Actions,
+# "Copy the downloads here", Run workflow) it copies any release named. It may be run again:
+# a file that is already here with the same bytes is left alone.
 #
 # What it holds itself to:
 #   - each file's SHA-256 as GitHub reports it here is the one it had there, or the run is red;
@@ -16,6 +17,8 @@
 # in it is over the .zip, whose bytes do not change, so installed copies still accept it.
 name: Copy the downloads here
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       tags:
@@ -34,7 +37,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       SOURCE: jstevoh/chromaglass
-      TAGS: ${{ inputs.tags }}
+      TAGS: ${{ inputs.tags || 'live' }}
     steps:
       - uses: actions/checkout@v5
       - name: Copy, and check every file
