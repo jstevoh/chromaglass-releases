@@ -19,3 +19,8 @@ The apps contain open source software and NDI® software that belong to others a
 their own licences: see `THIRD-PARTY-NOTICES.txt` beside each app's release.
 
 Questions: support@chromaglass.art
+
+## For maintainers
+
+`.github/workflows/copy.yml` copies the downloads here from where they are built, and checks each
+file against its SHA-256. It is started by hand from the Actions tab.
