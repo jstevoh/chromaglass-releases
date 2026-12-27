@@ -22,6 +22,6 @@ Questions: support@chromaglass.art
 
 ## For maintainers
 
-`.github/workflows/copy.yml` copies the downloads here from where they are built, and checks each
-file against its SHA-256. It runs every hour for the live Mac version, and by
-hand from the Actions tab for anything else.
+ChromaGlass's own release run puts each new Mac version here, checks every file against its
+SHA-256, and moves the feed last. Nothing in this repository runs.
+`THIRD-PARTY-NOTICES.txt` is read from here and put beside each release, so change it here.
